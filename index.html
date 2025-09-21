@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi Angeline 💖</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    height: 100vh;
+    background: url('fondo.jpg') center/cover no-repeat fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  audio { display: none; }
+
+  #mensaje {
+    position: absolute;
+    color: white;
+    font-size: 2.2em;
+    text-shadow: 0 0 15px #ff6b6b;
+    padding: 20px 25px;
+    background: rgba(0,0,0,0.35);
+    border-radius: 20px;
+    opacity: 0;
+    transition: opacity 1.8s ease;
+    text-align: center;
+    z-index: 10;
+  }
+
+  .figura {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    animation: flotar 8s ease-in forwards;
+  }
+
+  @keyframes flotar {
+    0%   { transform: translateY(0) scale(0.8); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-120vh) scale(1.6); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<audio id="musica" src="cancion.mp3" autoplay loop></audio>
+<div id="mensaje"></div>
+
+<script>
+const mensajes = [
+  "Eres la razón por la que sigo tratando de terminar mis estudios 🎓",
+  "Gracias por ser mi apoyo y mi alegría",
+  "Tu sola presencia ilumina mi mundo",
+  "Quiero caminar contigo por siempre 💍",
+  "Mi corazón es tuyo, hoy y siempre 💖",
+  "Quiero arreglarlo todo contigo y poder volver a llamarte mi amor 💞",
+  "Sé que este detalle no es gran cosa",
+  "Tampoco es lo que esperabas",
+  "Pero es de corazón 💝",
+  "Espero que te guste, te extraño mucho 😔"
+];
+
+let indice = 0;
+const mensaje = document.getElementById('mensaje');
+
+function mostrarMensaje() {
+  mensaje.style.opacity = 0;
+  setTimeout(() => {
+    mensaje.textContent = mensajes[indice];
+    mensaje.style.opacity = 1;
+    indice = (indice + 1) % mensajes.length;
+    lanzarFiguras();
+  }, 700);
+}
+
+function lanzarFiguras() {
+  const emojis = ["💖","🌻","⭐"];
+  const cantidad = 30;
+  const intervalo = 150;
+
+  for (let i = 0; i < cantidad; i++) {
+    setTimeout(() => {
+      const figura = document.createElement('div');
+      figura.classList.add('figura');
+      figura.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      figura.style.left = Math.random() * window.innerWidth + 'px';
+      figura.style.bottom = '-40px';
+      figura.style.fontSize = (20 + Math.random() * 25) + 'px';
+      document.body.appendChild(figura);
+      setTimeout(() => figura.remove(), 8000);
+    }, i * intervalo);
+  }
+}
+
+window.addEventListener('load', mostrarMensaje);
+document.body.addEventListener('click', mostrarMensaje);
+document.body.addEventListener('touchstart', mostrarMensaje);
+</script>
+</body>
+</html>
